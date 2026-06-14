@@ -1,0 +1,48 @@
+{
+  "name": "searxng-worker",
+  "compatibility_date": "2024-01-01",
+  "main": "worker.js",
+  "no_bundle": true,
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "CACHE_TTL": "1",
+    "ENVIRONMENT": "production",
+    "RATE_LIMIT_MAX": "100",
+    "RATE_LIMIT_WINDOW": "60"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SEARXNG_CACHE",
+      "id": "3bd94163690a401aac6d86bab032d347"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "SEARXNG_DB",
+      "database_id": "fd3a2ad8-abd4-498d-b8b0-491efdd5db72",
+      "database_name": "SEARXNG_DB"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "SEARXNG_ASSETS",
+      "bucket_name": "searxng-assets"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RATE_LIMITER",
+        "class_name": "RateLimiter"
+      }
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
